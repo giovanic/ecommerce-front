@@ -1,0 +1,18 @@
+// src/pages/index.ts
+
+export { HomePage } from './HomePage'
+export { ProductsPage } from './ProductsPage'
+export { ProductDetailPage } from './ProductDetailPage'
+export { CartPage } from './CartPage'
+export { CheckoutPage } from './CheckoutPage'
+export { LoginPage } from './LoginPage'
+export { RegisterPage } from './RegisterPage'
+export { ForgotPasswordPage } from './ForgotPasswordPage'
+export { ProfilePage } from './ProfilePage'
+export { OrdersPage } from './OrdersPage'
+export { OrderDetailPage } from './OrderDetailPage'
+export { AddressesPage } from './AddressesPage'
+export { NotFoundPage } from './NotFoundPage'
+export { OrderConfirmationPage } from './OrderConfirmationPage'
+export { CategoryPage } from './CategoryPage'
+export { SearchPage } from './SearchPage'
