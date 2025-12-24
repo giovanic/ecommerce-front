@@ -35,6 +35,10 @@ export function HomePage() {
   const { data: products, isLoading: isLoadingProducts } = useFeaturedProducts()
   const { data: categories, isLoading: isLoadingCategories } = useCategories()
 
+  // Ensure products is always an array
+  const productList = Array.isArray(products) ? products : []
+  const categoryList = Array.isArray(categories) ? categories : []
+
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
@@ -115,9 +119,9 @@ export function HomePage() {
                 <Skeleton key={i} className="aspect-square rounded-lg" />
               ))}
             </div>
-          ) : (
+          ) : categoryList.length > 0 ? (
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-6">
-              {categories?.slice(0, 6).map((category) => (
+              {categoryList.slice(0, 6).map((category) => (
                 <Link
                   key={category.id}
                   to={`/categoria/${category.slug}`}
@@ -134,6 +138,10 @@ export function HomePage() {
                 </Link>
               ))}
             </div>
+          ) : (
+            <p className="text-muted-foreground text-center py-8">
+              Nenhuma categoria disponível no momento.
+            </p>
           )}
         </Container>
       </section>
@@ -151,7 +159,7 @@ export function HomePage() {
             </Button>
           </div>
           
-          <ProductGrid products={products || []} isLoading={isLoadingProducts} />
+          <ProductGrid products={productList} isLoading={isLoadingProducts} />
         </Container>
       </section>
 

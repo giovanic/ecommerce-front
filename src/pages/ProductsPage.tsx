@@ -36,7 +36,7 @@ export function ProductsPage() {
 
   // Filter states
   const [search, setSearch] = useState(searchParams.get('q') || '')
-  const [category, setCategory] = useState(searchParams.get('categoria') || '')
+  const [category, setCategory] = useState(searchParams.get('categoria') || 'all')
   const [priceMin, setPriceMin] = useState(searchParams.get('preco_min') || '')
   const [priceMax, setPriceMax] = useState(searchParams.get('preco_max') || '')
   const [sort, setSort] = useState<SortOption>(
@@ -49,7 +49,7 @@ export function ProductsPage() {
   const queryParams = useMemo(() => {
     const params: Record<string, string | number> = {}
     if (debouncedSearch) params.search = debouncedSearch
-    if (category) params.category = category
+    if (category && category !== 'all') params.category = category
     if (priceMin) params.price_min = Number(priceMin)
     if (priceMax) params.price_max = Number(priceMax)
     if (sort) params.sort = sort
@@ -57,13 +57,16 @@ export function ProductsPage() {
   }, [debouncedSearch, category, priceMin, priceMax, sort])
 
   const { data, isLoading } = useProducts(queryParams)
-  const { data: categories } = useCategories()
+  const { data: categoriesData } = useCategories()
+  
+  // Ensure categories is always an array
+  const categories = Array.isArray(categoriesData) ? categoriesData : []
 
   // Active filters count
-  const activeFiltersCount = [category, priceMin, priceMax].filter(Boolean).length
+  const activeFiltersCount = [category !== 'all' ? category : '', priceMin, priceMax].filter(Boolean).length
 
   const clearFilters = () => {
-    setCategory('')
+    setCategory('all')
     setPriceMin('')
     setPriceMax('')
     setSearchParams({})
@@ -72,7 +75,7 @@ export function ProductsPage() {
   const applyFilters = () => {
     const params = new URLSearchParams()
     if (search) params.set('q', search)
-    if (category) params.set('categoria', category)
+    if (category && category !== 'all') params.set('categoria', category)
     if (priceMin) params.set('preco_min', priceMin)
     if (priceMax) params.set('preco_max', priceMax)
     if (sort !== 'newest') params.set('ordem', sort)
@@ -90,8 +93,8 @@ export function ProductsPage() {
             <SelectValue placeholder="Todas as categorias" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">Todas as categorias</SelectItem>
-            {categories?.map((cat) => (
+            <SelectItem value="all">Todas as categorias</SelectItem>
+            {categories.map((cat) => (
               <SelectItem key={cat.id} value={cat.slug}>
                 {cat.name}
               </SelectItem>

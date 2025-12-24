@@ -21,12 +21,15 @@ const columnClasses = {
 }
 
 export function ProductGrid({
-  products,
+  products = [],
   isLoading = false,
   skeletonCount = 8,
   className,
   columns = 4,
 }: ProductGridProps) {
+  // Ensure products is always an array
+  const productList = Array.isArray(products) ? products : []
+
   if (isLoading) {
     return (
       <div className={cn('grid gap-4 md:gap-6', columnClasses[columns], className)}>
@@ -37,7 +40,7 @@ export function ProductGrid({
     )
   }
 
-  if (products.length === 0) {
+  if (productList.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12">
         <p className="text-lg text-muted-foreground">Nenhum produto encontrado</p>
@@ -47,7 +50,7 @@ export function ProductGrid({
 
   return (
     <div className={cn('grid gap-4 md:gap-6', columnClasses[columns], className)}>
-      {products.map((product) => (
+      {productList.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}
     </div>

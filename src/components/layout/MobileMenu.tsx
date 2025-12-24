@@ -12,7 +12,10 @@ import { useCategories } from '@/features/products'
 export function MobileMenu() {
   const { isMobileMenuOpen, closeMobileMenu } = useUIStore()
   const { isAuthenticated, user, logout } = useAuthStore()
-  const { data: categories = [] } = useCategories()
+  const { data: categoriesData } = useCategories()
+  
+  // Ensure categories is always an array
+  const categories = Array.isArray(categoriesData) ? categoriesData : []
 
   const handleLogout = () => {
     logout()

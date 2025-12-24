@@ -1,6 +1,6 @@
 // src/routes/index.tsx
 
-import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { createBrowserRouter, Navigate, useRouteError } from 'react-router-dom'
 import { Layout } from '@/components/layout'
 import {
   HomePage,
@@ -21,6 +21,33 @@ import {
   SearchPage,
 } from '@/pages'
 import { useAuthStore } from '@/stores/authStore'
+
+// Error Boundary component
+function ErrorBoundary() {
+  const error = useRouteError() as Error
+  console.error('Router Error:', error)
+  
+  // In development, show the error details
+  if (import.meta.env.DEV) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-8">
+        <div className="max-w-2xl w-full bg-red-50 border border-red-200 rounded-lg p-6">
+          <h1 className="text-2xl font-bold text-red-800 mb-4">Erro de Renderização</h1>
+          <p className="text-red-600 mb-4">{error?.message || 'Erro desconhecido'}</p>
+          <pre className="bg-red-100 p-4 rounded text-sm overflow-auto text-red-800">
+            {error?.stack || JSON.stringify(error, null, 2)}
+          </pre>
+        </div>
+      </div>
+    )
+  }
+  
+  return (
+    <Layout>
+      <NotFoundPage />
+    </Layout>
+  )
+}
 
 // Protected Route wrapper component
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -48,7 +75,7 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <Layout />,
-    errorElement: <NotFoundPage />,
+    errorElement: <ErrorBoundary />,
     children: [
       // Public routes
       {
